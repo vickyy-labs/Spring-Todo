@@ -1,0 +1,2 @@
+spring.application.name=SpringTodo
+todo.repo.impl=inMemoryTodoRepository
