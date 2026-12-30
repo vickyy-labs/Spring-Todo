@@ -1,20 +1,45 @@
 package com.example.SpringTodo.Service;
 
-import com.example.SpringTodo.repository.TodoRepository;
+import com.example.SpringTodo.TodoDtos.CreateTodoDto;
+import com.example.SpringTodo.TodoDtos.UpdateTodoDto;
+import com.example.SpringTodo.repository.Irepository;
 import com.example.SpringTodo.schema.Todo;
-import lombok.AllArgsConstructor;
-import lombok.NoArgsConstructor;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
-@RequiredArgsConstructor
 public class TodoService{
-    private final TodoRepository todoRepository;
+    private final Irepository todoRepository;
+
+    public TodoService(Irepository todoRepository) {
+        this.todoRepository = todoRepository;
+    }
 
     public List<Todo> getAllTodo() {
         return todoRepository.findAll();
     }
+
+    public Todo createTodo(CreateTodoDto createTodoDto){
+        Integer newTodoId =1;
+        List<Todo> todos = todoRepository.findAll();
+
+        if (!todos.isEmpty()){
+            Todo lastTodo = todos.get(todos.size()-1);
+            newTodoId = lastTodo.getId()+1;
+        }
+         Todo newTodo = todoRepository.save(newTodoId, createTodoDto.getContent());
+           return  newTodo;
+    }
+
+    public Todo updateTodo(Integer id, UpdateTodoDto updateTodoDto) {
+        List<Todo> todos = todoRepository.findAll();
+        if (!todos.stream()
+                .anyMatch(todo ->
+                        id.equals(todo.getId()))){
+            throw new RuntimeException("id not found");
+        }
+        return todoRepository.updateTodo(id,updateTodoDto);
+    }
 }
+

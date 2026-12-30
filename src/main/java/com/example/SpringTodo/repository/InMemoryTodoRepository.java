@@ -1,8 +1,8 @@
 package com.example.SpringTodo.repository;
 
+import com.example.SpringTodo.TodoDtos.UpdateTodoDto;
 import com.example.SpringTodo.schema.Todo;
-import lombok.AllArgsConstructor;
-import lombok.RequiredArgsConstructor;
+import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
@@ -10,14 +10,33 @@ import java.util.Arrays;
 import java.util.List;
 
 @Repository
-@RequiredArgsConstructor
-public class TodoRepository implements Irepository{
-    public List<Todo> todos= new ArrayList<>(Arrays.asList(
-           new Todo("1","new oduct"),
-           new Todo("2","new oduct")
+@Primary
+public class InMemoryTodoRepository implements Irepository {
+    private List<Todo> todos = new ArrayList<>(Arrays.asList(
+            new Todo(1, "new todo"),
+            new Todo(2, "second todo")
     ));
 
-   public List<Todo> findAll(){
-       return todos;
-   }
+    public List<Todo> findAll() {
+        return todos;
+    }
+
+
+    @Override
+    public Todo save(Integer newTodoId, String content) {
+        Todo newTodo = new Todo(newTodoId, content);
+        todos.add(newTodo);
+        return newTodo;
+    }
+
+    @Override
+    public Todo updateTodo(Integer id, UpdateTodoDto updateTodoDto) {
+        for (Todo todo : todos) {
+            if (id.equals(todo.getId())) {
+                todo.setContent(updateTodoDto.getContent());
+                return todo;
+            }
+        }
+        throw new RuntimeException("no id found");
+    }
 }

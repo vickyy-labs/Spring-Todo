@@ -8,6 +8,6 @@ import lombok.Setter;
 @Setter
 @AllArgsConstructor
 public class Todo {
-    String id;
+    Integer id;
     String content;
 }
