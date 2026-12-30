@@ -41,5 +41,15 @@ public class TodoService{
         }
         return todoRepository.updateTodo(id,updateTodoDto);
     }
+
+    public Todo deleteById(Integer id) {
+        List<Todo> todos = todoRepository.findAll();
+             if (!todos.stream().anyMatch(
+                     todo1 -> id.equals(todo1.getId()))){
+                 throw new RuntimeException("id not found");
+        }
+
+        return todoRepository.deleteById(id);
+    }
 }
 

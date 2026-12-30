@@ -39,4 +39,15 @@ public class InMemoryTodoRepository implements Irepository {
         }
         throw new RuntimeException("no id found");
     }
+
+    @Override
+    public Todo deleteById(Integer id) {
+        for (Todo todo : todos) {
+            if (id.equals(todo.getId())) {
+                todos.remove(todo);
+                return todo;
+            }
+        }
+        throw new RuntimeException("id not found");
+    }
 }

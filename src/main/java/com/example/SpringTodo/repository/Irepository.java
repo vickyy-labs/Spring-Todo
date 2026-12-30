@@ -11,4 +11,6 @@ public interface Irepository {
     Todo save(Integer newTodoId, String content);
 
     Todo updateTodo(Integer id, UpdateTodoDto updateTodoDto);
+
+    Todo deleteById(Integer id);
 }
